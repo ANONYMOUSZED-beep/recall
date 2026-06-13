@@ -1,0 +1,19 @@
+node_modules
+.next
+out
+*.log
+.DS_Store
+
+# build cache
+*.tsbuildinfo
+
+# local Claude config (machine-specific)
+.claude/settings.local.json
+
+# Prisma / local DB
+prisma/dev.db
+prisma/dev.db-journal
+.env
+
+# extension build artifacts (compiled from the .ts sources)
+extension/*.js

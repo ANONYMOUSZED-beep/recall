@@ -1,0 +1,40 @@
+// Recall — data model for the MVP.
+// Single local user for now; see `userId` seam below for adding auth later.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Save {
+  id          String   @id @default(cuid())
+
+  // Source page
+  url         String
+  title       String
+  description String?
+  faviconUrl  String?
+  imageUrl    String?
+
+  // Intent — the heart of Recall. Raw text plus the parsed trigger.
+  intentText  String
+  triggerType String   // "time" | "keyword" | "manual"  (see triggers/types.ts)
+  triggerData String   // JSON: TriggerData (date or keywords)
+
+  // Lifecycle. MVP drops a "surfaced" status — surfacing is transient and
+  // captured by lastSurfacedAt, so it never goes stale in the enum.
+  status         String    @default("active") // "active" | "archived" | "done"
+  lastSurfacedAt DateTime?
+
+  createdAt   DateTime @default(now())
+
+  // Auth seam: every save is scoped to a user. For the MVP this is a constant
+  // (see lib/auth.ts). Adding real auth later = populate this, no migration.
+  userId      String   @default("local-user")
+
+  @@index([userId, status])
+}
