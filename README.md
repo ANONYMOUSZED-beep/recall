@@ -79,6 +79,13 @@ The extension is plain TypeScript compiled to JS (no bundler).
 npm run build:ext     # tsc -p extension → emits background.js, popup.js, config.js
 ```
 
+The toolbar icons (16/48/128px) live in `extension/icons/` and are committed.
+To regenerate them from `extension/icons/icon.svg` (e.g. after a design tweak):
+
+```bash
+npm run icons         # rasterizes the SVG → icon-16/48/128.png via sharp
+```
+
 Then in Chrome (or any Chromium browser):
 
 1. Go to `chrome://extensions`.
